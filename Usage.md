@@ -50,3 +50,7 @@ In `Fisheye/config/`, open `detector.json`. Within this file there are a few opt
 ## Networktables
 
 If your team number is NOT 8230, change it in `networkTables.json`.
+
+## Building & Running
+
+Create a folder in `Fisheye/` called "build" and cd into it. Run the command `cmake ../src`. Once that is done, run `make`. To run Fisheye, simply run the command `./fisheye`. Make it run on startup using chrony.
