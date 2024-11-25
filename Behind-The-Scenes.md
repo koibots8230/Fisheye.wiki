@@ -6,7 +6,8 @@ This section is indented for if you are interested in how Fisheye actually works
 instructions can be found on the home page.
 
 This will not go over every single line of code in the program. Instead, it will discuss 
-the concepts that the code is based upon, and reference where in the code each one is used.
+the concepts that the code is based upon. If you want specific implementation details, see 
+the source code.
 
 ## Setup
 
