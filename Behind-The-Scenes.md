@@ -125,7 +125,7 @@ that store the outputs.
 Use extrinsic guess is a parameter only used for the ITERATIVE method of `solvepnp`.
 
 The method denotes which algorithm `solvepnp` will use. In our case, the best option
-is IPPE_SQUARE, specifically meant for usage with flat squares. 
+is IPPE_SQUARE, specifically meant for usage with flat squares.
 
 ### Calibration
 
@@ -143,6 +143,20 @@ imaging, causing near things to look bigger and far things to look smaller.
 To get rid of this, we can calibrate our camera, gathering enough data in order to estimate
 the camera matrix and distortion coefficients, which together, can reduce distortion 
 significantly.
+
+### Inverse
+
+You may have noticed earlier that I said solvepnp gives the tag's position relative to the
+camera. Thing is, we need the camera's position relative to the tag, as the tag is the
+thing in a constant position, and the camera the thing moving. So, we first convert the
+rotation vector into a rotation matrix using the `Rodrigues` method, then use that to
+create a homogenous transformation matrix, like shown here:
+
+![transformMatrix](https://www.brainvoyager.com/bv/doc/UsersGuide/CoordsAndTransforms/Images/TransformationMatrix1.png)
+
+The left 3x3 is the rotation matrix, and the right 1x3 is the translation vector. Then,
+we simply find the inverse of the matrix, giving us the pose of the camera relative to
+the tag. 
 
 ## Multithreading
 
@@ -182,3 +196,15 @@ user-specifiable threshold, that all other cameras get a user-specifiable reduce
 of threads, and that camera gets the rest. If another camera starts detecting a tag as
 well, they share evenly. Once no cameras see any tags anymore, all cameras return to 
 their user-specifiable default number of threads. 
+
+### On The RIO
+
+The information passed to the roboRIO is the camera pose relative to the tag. The RIO then
+performs two operations:
+1. Turning the camera relative to the tag into the camera's absolute position on the field
+using the known pose of the apriltag
+2. Turning that pose into the robot's pose using the cameras position relative to the
+center, combined with the gyro's reading of rotation. 
+
+That final pose, combined with the timestamp taken when the image was read, is passed into
+the `SwerveDrivePoseEstimator` object, where it combines with odometry.
