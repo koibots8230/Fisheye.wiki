@@ -11,7 +11,7 @@ opencv's aruco module, and its solvePNP.
 - Works using NetworkTables, making it easy to veiw output using a tool such as 
 AdvantageScope or Glass
 - Has dynamic thread allocation, providing more resources to cameras currently viewing 
-- apriltags, while keeping other cameras active
+apriltags, while keeping other cameras active
 
 ## Hardware
 
