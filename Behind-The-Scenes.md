@@ -207,10 +207,11 @@ their user-specifiable default number of threads.
 
 The information passed to the roboRIO is the camera pose relative to the tag. The RIO then
 performs two operations:
-1. Turning the camera relative to the tag into the camera's absolute position on the field
+1. Turning the pose of camera relative to the tag into the camera's absolute position on the field
 using the known pose of the apriltag
-2. Turning that pose into the robot's pose using the cameras position relative to the
-center, combined with the gyro's reading of rotation. 
+2. Turning that camera absolute pose into the robot's absolute pose using the cameras position relative to the
+center, combined with the gyro's reading of rotation (which is more accurate than the rotation obtained from 
+apriltags). 
 
 That final pose, combined with the timestamp taken when the image was read, is passed into
 the `SwerveDrivePoseEstimator` object, where it combines with odometry.
