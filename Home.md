@@ -17,7 +17,7 @@ apriltags, while keeping other cameras active
 
 Before we get to installation, it is important to note that Fisheye has only ever been 
 tested on the [Beelink Mini S12](https://www.bee-link.com/products/beelink-mini-s12-n95)
-and [Beelink EQR6](https://www.bee-link.com/products/beelink-eqr6), both running Debian.
+and [Beelink SER5](https://www.amazon.com/Beelink-4-4GHz-Desktop-Computer-Support/dp/B0D1TNRQ96/), both running Debian.
 Additionally, it has only been used with [Arducam OV2311s](https://www.amazon.com/dp/B096ZSSCGH/ref=twister_B0B82CPYQY?_encoding=UTF8&th=1)
 and [Arducam OV9281s](https://www.amazon.com/dp/B096M5DKY6/ref=twister_B0B82CPYQY?_encoding=UTF8&th=1)
 
