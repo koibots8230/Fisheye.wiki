@@ -73,7 +73,7 @@ The next step is to create something called an image pyramid. Essentially, an im
 
 ### Code(id) Extraction
 
-The algorithm them uses that image pyramid to get the apriltag at an approximately constant resolution, guaranteeing that the zoomed-in image of the apriltag (called the canonical image) is obtained in almost constant time with the minimum computation possible. It then uses [Otsu's algorithm](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4310076)
+The algorithm them uses that image pyramid to get the apriltag at an approximately constant resolution, guaranteeing that the zoomed-in image of the apriltag (called the canonical image) is obtained, and the id is extracted in almost constant time with the minimum computation possible. It then uses [Otsu's algorithm](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4310076)
 to decode the apriltag into an array of bits (since that is ultimately what an apriltag is, just visually expressed), which can then be used to 
 both determine if the thing is actually an apriltag, as well as determine its id if it is one.
 
