@@ -46,15 +46,18 @@ In order for Fisheye to function, your coprocessor needs the following installed
 
 ### Setup
 
-1. Clone this repository onto your device
-2. `cd` into it, then create a `build` folder, and `cd` into that
-3. Run the command `cmake ../src`
-   4. If you have an error stating cmake cannot find a module, you did not install 
-   dependencies correctly
-5. Run the command `make`
+To install and compile Fisheye, run the following commands:
+```
+git clone git@github.com:koibots8230/Fisheye.git
+cd Fisheye
+mkdir build
+cd build
+cmake ../src
+make
+```
 
-To run Fisheye, simply do `./fisheye`. If you are going to use this on a robot, it is 
-necessary to set it up so that this runs on startup.
+To run Fisheye, simply run the command `./fisheye`. If you are going to use this on a robot, it is 
+necessary to set it up so that this runs on startup. 
 
 ## Configuration
 
