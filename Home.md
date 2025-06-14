@@ -1,7 +1,5 @@
 # Fisheye
 
-**Note:** this documentation is for an untested version of Fisheye.
-
 Fisheye is FRC team 8230's apriltag-based pose estimation solution. It makes use of both 
 opencv's aruco module, and its solvePNP. 
 
