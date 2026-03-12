@@ -38,7 +38,7 @@ In order for Fisheye to function, your coprocessor needs the following installed
 - [openCV and openCV contrib](https://docs.opencv.org/4.x/d7/d9f/tutorial_linux_install.html)
   - Ensure that when you build these, it says "YES" next to "v4l/v4l2"
 - [WPILib's NetworkTables](https://github.com/wpilibsuite/allwpilib/blob/main/README-CMake.md)
-  - For the sake of time, install only NTCore, set everything else to OFF
+  - For the sake of time, install only NTCore & WPIMath (NTCore needs WPIMath). You may have to do wpimath on its own first (the linked instructions show you how).
 - CMake
   - Install using package manager
 
@@ -55,7 +55,7 @@ make
 ```
 
 To run Fisheye, simply run the command `./fisheye`. If you are going to use this on a robot, it is 
-necessary to set it up so that this runs on startup. 
+necessary to set it up so that this runs on startup with something like crontab.
 
 ## Configuration
 
@@ -76,7 +76,7 @@ This is the **unique** identifier for your camera. Make sure your camera is give
 unique name (if using a USB arducam, [here](https://docs.arducam.com/UVC-Camera/Serial-Number-Tool-Guide/) 
 is the tool). Then, simply go to the `/dev/v4l/by-id` folder, and copy-paste the name 
 found there to the id section like so: `"/dev/v4l/by-id/nameYouFound"` (Note: if there is 
-two per camera, use the one with 0)
+two per camera, use the one with "index0")
 
 **Calibration Data**
 
@@ -96,14 +96,15 @@ The last thing in the `cameras.json` file is the resolution. You can choose any 
 you'd like, but **make sure it is the same resolution that your calibration data was based 
 on**.
 
-A higher resolution will mean more accuracy, but will also increase processing time. 
+A higher resolution will mean more accuracy, but will also increase processing time. Your resolution 
+cannot be more than what the camera supports, but less is fine.
 
 ### Detector
 
 This is where you configure the settings of the apriltag detector. Information on 
 everything except `tagSizeMeters` can be found [here](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html#autotoc_md1065).
 
-`tagSizeMeters` is simply a measure of how long the side length of your tag is, in meters.
+`tagSizeMeters` is simply a measure of how long the side length of your tag is, in meters. Default value is equivalent to 6.5 inches.
 
 ### NetworkTables
 
